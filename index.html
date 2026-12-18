@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2463EB" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="EduKinglish" />
+  <link rel="manifest" href="manifest.json" />
   <title>EduKinglish Hub — App de Alumnos</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -81,11 +86,11 @@
 
       <!-- Eslogan -->
       <p class="text-white/95 text-center font-medium text-sm sm:text-base leading-tight">
-        Inglés fácil de entender,<br class="hidden sm:inline" /> fácil de aprender.
-      </p>
-
-      <!-- Acciones rápidas: Admin oculto + Salir visible -->
+      <!-- Acciones rápidas: Instalar App + Admin oculto + Salir visible -->
       <div class="flex items-center gap-2 text-white">
+        <button id="installAppBtn" onclick="installPWA()" class="hidden px-3 py-1.5 rounded-full bg-emerald-400 hover:bg-emerald-500 text-slate-900 transition-colors cursor-pointer text-xs font-extrabold shadow">
+          📲 Instalar App
+        </button>
         <div id="adminControls" class="hidden items-center gap-2">
           <button onclick="loadFromSheets(true)" title="Recargar datos desde Google Sheets" class="px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 transition-colors cursor-pointer flex items-center gap-1.5 text-xs font-bold">
             <svg id="syncIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
@@ -951,7 +956,30 @@
       applyConfigImages();
       restoreSession();
       loadFromSheets(false);
+
+      // Registro del Service Worker para habilitar la App instalable (PWA)
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
     });
+
+    // Lógica del botón "Instalar App" (Chrome / Android / Escritorio)
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const btn = document.getElementById('installAppBtn');
+      if (btn) btn.classList.remove('hidden');
+    });
+
+    async function installPWA() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      const btn = document.getElementById('installAppBtn');
+      if (btn) btn.classList.add('hidden');
+    }
   </script>
 </body>
 </html>
