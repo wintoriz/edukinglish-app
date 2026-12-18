@@ -93,8 +93,8 @@
           </button>
           <span id="syncDot" class="inline-block w-3 h-3 rounded-full bg-amber-300 ring-2 ring-white/30" title="Estado de conexión"></span>
         </div>
-        <button id="logoutBtn" onclick="logout()" title="Cambiar de alumno / Cerrar sesión" class="hidden px-4 py-1.5 rounded-full bg-white/15 hover:bg-rose-500/90 transition-colors cursor-pointer text-xs font-bold">
-          Salir
+        <button id="logoutBtn" onclick="logout()" title="Cambiar de alumno / Cerrar sesión" class="px-4 py-1.5 rounded-full bg-white/15 hover:bg-rose-500/90 transition-colors cursor-pointer text-xs font-bold">
+          Iniciar sesión
         </button>
       </div>
     </header>
@@ -313,8 +313,9 @@
   </div>
 
   <!-- MODAL: INICIO DE SESIÓN -->
-  <div id="loginModal" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl text-center space-y-5">
+  <div id="loginModal" class="fixed inset-0 z-50 bg-brandBlue/60 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl text-center space-y-5 relative">
+      <button onclick="closeModal('loginModal')" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center font-bold text-slate-600 cursor-pointer">✕</button>
       <div class="font-display font-bold text-3xl text-brandCoral">EduKinglish Hub</div>
       <p class="text-slate-600 text-sm">Ingresa tu código de alumno para desbloquear tu nivel, clases en vivo y estrellas.</p>
       <div class="space-y-3 text-left">
@@ -417,8 +418,16 @@
 
     function driveToDirectUrl(url) {
       if (!url) return '';
-      const m = url.match(/\/d\/([a-zA-Z0-9_-]+)/);
-      return m ? `https://drive.google.com/uc?export=view&id=${m[1]}` : url;
+      const trimmed = url.trim();
+      if (!trimmed) return '';
+      // Extrae el ID de Google Drive desde formatos /d/ID/ o ?id=ID
+      let id = '';
+      const m1 = trimmed.match(/\/d\/([a-zA-Z0-9_-]+)/);
+      const m2 = trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (m1) id = m1[1];
+      else if (m2) id = m2[1];
+      // Usa el endpoint thumbnail de Drive (evita el bloqueo actual de uc?export=view)
+      return id ? `https://drive.google.com/thumbnail?id=${id}&sz=w1000` : trimmed;
     }
 
     function buildConfigMap() {
@@ -783,7 +792,9 @@
       };
       selectedLevel = currentUser.id_nivel;
       localStorage.setItem('eduk_session', JSON.stringify(currentUser));
-      document.getElementById('logoutBtn').classList.remove('hidden');
+      const logoutBtn = document.getElementById('logoutBtn');
+      logoutBtn.textContent = 'Salir';
+      logoutBtn.classList.remove('hidden');
       closeModal('loginModal');
       renderAll();
     }
@@ -791,25 +802,32 @@
     function enterAsGuest() {
       currentUser = { codigo_acceso: 'INVITADO', nombre: 'Invitado', id_nivel: 'A1', estatus_pago: 'INVITADO', estrellas: 0, racha: 1, isGuest: true };
       selectedLevel = 'A1';
-      document.getElementById('logoutBtn').classList.remove('hidden');
+      const logoutBtn = document.getElementById('logoutBtn');
+      logoutBtn.textContent = 'Iniciar sesión';
+      logoutBtn.classList.remove('hidden');
       closeModal('loginModal');
       renderAll();
     }
 
     function logout() {
-      localStorage.removeItem('eduk_session');
-      currentUser = null;
-      document.getElementById('logoutBtn').classList.add('hidden');
-      openModal('loginModal');
+      if (currentUser && !currentUser.isGuest) {
+        localStorage.removeItem('eduk_session');
+        enterAsGuest();
+        showToast('Sesión cerrada.');
+      } else {
+        openModal('loginModal');
+      }
     }
 
     function restoreSession() {
       try {
         const saved = JSON.parse(localStorage.getItem('eduk_session') || 'null');
-        if (saved && saved.codigo_acceso) {
+        if (saved && saved.codigo_acceso && saved.codigo_acceso !== 'INVITADO') {
           currentUser = saved;
           selectedLevel = saved.id_nivel || 'A1';
-          document.getElementById('logoutBtn').classList.remove('hidden');
+          const logoutBtn = document.getElementById('logoutBtn');
+          logoutBtn.textContent = 'Salir';
+          logoutBtn.classList.remove('hidden');
           renderAll();
           return;
         }
