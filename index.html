@@ -68,8 +68,8 @@
     <!-- Header superior -->
     <header class="pt-5 pb-4 flex flex-col sm:flex-row items-center justify-between gap-4">
       <!-- Cápsula del Logo -->
-      <div class="bg-white rounded-full px-5 py-2.5 shadow-lg flex items-center gap-3 shrink-0">
-        <img id="appLogoImg" src="" alt="EduKinglish" class="h-8 w-auto hidden object-contain" />
+      <div id="logoContainer" class="bg-white rounded-full px-5 py-2 shadow-lg flex items-center gap-3 shrink-0 overflow-hidden">
+        <img id="appLogoImg" src="" alt="EduKinglish" class="h-12 w-auto hidden object-cover rounded-full scale-105" />
         <div id="appLogoFallback" class="flex items-center gap-2 font-display font-bold text-xl tracking-tight">
           <span class="text-brandBlue text-lg" title="USA">🗽</span>
           <span class="text-slate-300">|</span>
@@ -152,6 +152,62 @@
 
     <!-- VISTA: INICIO -->
     <section id="tab-inicio" class="tab-view space-y-5">
+      <!-- Sección: Tu Espacio EduKinglish (5 botones circulares grandes visibles al entrar) -->
+      <div class="pt-1 pb-2">
+        <h3 class="font-display font-bold text-white text-xl sm:text-2xl mb-5">Tu Espacio EduKinglish</h3>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 text-center">
+          <!-- Inicio -->
+          <button onclick="switchTab('inicio')" class="group flex flex-col items-center cursor-pointer focus:outline-none">
+            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-br from-sky-300 to-blue-600 border-4 border-white shadow-xl flex items-center justify-center text-4xl overflow-hidden group-hover:scale-105 transition-transform">
+              <img id="btnImgInicio" src="" alt="Inicio" class="w-full h-full object-cover hidden" />
+              <span id="btnEmojiInicio">🏠</span>
+            </div>
+            <span class="mt-2.5 font-display font-bold text-white text-sm sm:text-base">Inicio</span>
+            <span class="text-white/80 text-xs">Panel principal</span>
+          </button>
+
+          <!-- Ruta y Vocabulario -->
+          <button onclick="switchTab('ruta')" class="group flex flex-col items-center cursor-pointer focus:outline-none">
+            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-br from-emerald-300 to-teal-500 border-4 border-white shadow-xl flex items-center justify-center text-4xl overflow-hidden group-hover:scale-105 transition-transform">
+              <img id="btnImgRuta" src="" alt="Ruta y Vocabulario" class="w-full h-full object-cover hidden" />
+              <span id="btnEmojiRuta">📚</span>
+            </div>
+            <span class="mt-2.5 font-display font-bold text-white text-sm sm:text-base">Ruta y Vocabulario</span>
+            <span class="text-white/80 text-xs">Ejercicios y flashcards</span>
+          </button>
+
+          <!-- Arcade -->
+          <button onclick="switchTab('arcade')" class="group flex flex-col items-center cursor-pointer focus:outline-none">
+            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-br from-violet-400 to-purple-600 border-4 border-white shadow-xl flex items-center justify-center text-4xl overflow-hidden group-hover:scale-105 transition-transform">
+              <img id="btnImgArcade" src="" alt="Arcade" class="w-full h-full object-cover hidden" />
+              <span id="btnEmojiArcade">🎮</span>
+            </div>
+            <span class="mt-2.5 font-display font-bold text-white text-sm sm:text-base">Arcade</span>
+            <span class="text-white/80 text-xs">Juegos y lecturas</span>
+          </button>
+
+          <!-- Tienda -->
+          <button onclick="switchTab('tienda')" class="group flex flex-col items-center cursor-pointer focus:outline-none">
+            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-br from-pink-400 to-rose-500 border-4 border-white shadow-xl flex items-center justify-center text-4xl overflow-hidden group-hover:scale-105 transition-transform">
+              <img id="btnImgTienda" src="" alt="Tienda" class="w-full h-full object-cover hidden" />
+              <span id="btnEmojiTienda">🏆</span>
+            </div>
+            <span class="mt-2.5 font-display font-bold text-white text-sm sm:text-base">Tienda</span>
+            <span class="text-white/80 text-xs">Canjea tus estrellas</span>
+          </button>
+
+          <!-- Speaking Hub (Repositorio para invitados / Sesión en vivo directa para alumnos activos) -->
+          <button onclick="openSpeakingHubSmart()" class="group flex flex-col items-center cursor-pointer focus:outline-none col-span-2 sm:col-span-1">
+            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gradient-to-br from-amber-300 to-brandCoral border-4 border-white shadow-xl flex items-center justify-center text-4xl overflow-hidden group-hover:scale-105 transition-transform">
+              <img id="btnImgSpeaking" src="" alt="Speaking Hub" class="w-full h-full object-cover hidden" />
+              <span id="btnEmojiSpeaking">🎙️</span>
+            </div>
+            <span class="mt-2.5 font-display font-bold text-white text-sm sm:text-base">Speaking Hub</span>
+            <span id="btnSubSpeaking" class="text-white/80 text-xs">Acceso independiente →</span>
+          </button>
+        </div>
+      </div>
+
       <!-- Tarjeta principal del alumno -->
       <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
         <div class="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
@@ -198,6 +254,22 @@
         </div>
       </div>
 
+      <!-- Banner de Clase en vivo (Google Meet) — visible SOLO para alumnos con acceso ACTIVO -->
+      <div id="liveClassBanner" class="hidden glass-card border border-white/25 rounded-3xl p-5 shadow-lg flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5 text-center sm:text-left">
+          <div class="w-12 h-12 rounded-full bg-white flex items-center justify-center text-2xl shadow shrink-0">
+            <span id="meetIconEmoji">🎥</span>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-white text-lg">Clase en vivo (Google Meet)</h3>
+            <p id="meetBannerDesc" class="text-white/85 text-sm">Sala de tu nivel • Horario regular</p>
+          </div>
+        </div>
+        <button id="meetActionBtn" onclick="handleLevelResource('link_meet', 'Clase en vivo (Google Meet)')" class="w-full sm:w-auto bg-brandCoral hover:bg-[#c94c20] text-white font-display font-bold text-sm px-6 py-3 rounded-full shadow-lg cursor-pointer shrink-0 transition-colors">
+          Entrar a mi clase en vivo →
+        </button>
+      </div>
+
       <!-- Banner de cuenta limitada -->
       <div id="pendingBanner" class="bg-amber-400 rounded-3xl p-5 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4">
         <div class="flex items-center gap-3.5 text-center sm:text-left">
@@ -210,64 +282,6 @@
         <button onclick="openModal('paymentModal')" class="w-full sm:w-auto bg-slate-900 hover:bg-slate-800 text-white font-display font-bold text-sm px-6 py-3 rounded-full shadow cursor-pointer shrink-0">
           Activar mi cuenta / Pagar →
         </button>
-      </div>
-
-      <!-- Tarjeta destacada: Clase en vivo (Google Meet) -->
-      <div class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 border-2 border-white/40 shadow-xl">
-        <div class="flex items-center gap-4 text-center sm:text-left">
-          <div class="w-14 h-14 rounded-full bg-white text-brandBlue flex items-center justify-center text-2xl shadow-md shrink-0">
-            <span id="meetIconEmoji">🔒</span>
-          </div>
-          <div>
-            <h2 class="font-display font-bold text-xl sm:text-2xl text-white">Clase en vivo (Google Meet)</h2>
-            <p id="meetBannerDesc" class="text-white/90 text-sm">Disponible solo para alumnos activos.</p>
-          </div>
-        </div>
-        <button id="meetActionBtn" onclick="handleLevelResource('link_meet', 'Clase en vivo (Google Meet)')" class="w-full sm:w-auto bg-brandCoral hover:bg-[#c94c20] text-white font-display font-bold text-base px-7 py-3.5 rounded-full shadow-lg hover:scale-105 transition-all cursor-pointer shrink-0">
-          🔒 Desbloquear clase en vivo
-        </button>
-      </div>
-
-      <!-- Sección: Tu Espacio EduKinglish (Botones circulares grandes) -->
-      <div class="pt-4">
-        <h3 class="font-display font-bold text-white text-xl sm:text-2xl mb-6">Tu Espacio EduKinglish</h3>
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
-          <!-- Ejercicios -->
-          <button onclick="switchTab('ruta')" class="group flex flex-col items-center cursor-pointer focus:outline-none">
-            <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-gradient-to-br from-amber-300 to-orange-500 border-4 border-white shadow-xl flex items-center justify-center text-5xl group-hover:scale-105 transition-transform">
-              📝
-            </div>
-            <span class="mt-3 font-display font-bold text-white text-base sm:text-lg">Ejercicios</span>
-            <span class="text-white/80 text-xs">Retos del nivel</span>
-          </button>
-
-          <!-- Vocabulario -->
-          <button onclick="switchTab('ruta')" class="group flex flex-col items-center cursor-pointer focus:outline-none">
-            <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-gradient-to-br from-emerald-300 to-teal-500 border-4 border-white shadow-xl flex items-center justify-center text-5xl group-hover:scale-105 transition-transform">
-              📚
-            </div>
-            <span class="mt-3 font-display font-bold text-white text-base sm:text-lg">Vocabulario</span>
-            <span class="text-white/80 text-xs">Flashcards con audio</span>
-          </button>
-
-          <!-- Arcade -->
-          <button onclick="switchTab('arcade')" class="group flex flex-col items-center cursor-pointer focus:outline-none">
-            <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-gradient-to-br from-violet-400 to-purple-600 border-4 border-white shadow-xl flex items-center justify-center text-5xl group-hover:scale-105 transition-transform">
-              🎮
-            </div>
-            <span class="mt-3 font-display font-bold text-white text-base sm:text-lg">Arcade</span>
-            <span class="text-white/80 text-xs">Juegos y lecturas</span>
-          </button>
-
-          <!-- Tienda -->
-          <button onclick="switchTab('tienda')" class="group flex flex-col items-center cursor-pointer focus:outline-none">
-            <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-gradient-to-br from-pink-400 to-rose-500 border-4 border-white shadow-xl flex items-center justify-center text-5xl group-hover:scale-105 transition-transform">
-              🏆
-            </div>
-            <span class="mt-3 font-display font-bold text-white text-base sm:text-lg">Tienda</span>
-            <span class="text-white/80 text-xs">Canjea tus estrellas</span>
-          </button>
-        </div>
       </div>
     </section>
 
@@ -375,6 +389,12 @@
     const FALLBACK_DB = {
       Config: [
         { Clave: 'logo_url', Valor: '' },
+        { Clave: 'img_inicio', Valor: '' },
+        { Clave: 'img_ruta', Valor: '' },
+        { Clave: 'img_arcade', Valor: '' },
+        { Clave: 'img_tienda', Valor: '' },
+        { Clave: 'img_speaking', Valor: '' },
+        { Clave: 'link_speaking_hub', Valor: '' },
         { Clave: 'link_tdc', Valor: '' },
         { Clave: 'link_paypal', Valor: '' },
         { Clave: 'banco_clabe', Valor: '' },
@@ -435,22 +455,6 @@
       (DB.Config || []).forEach(r => {
         if (r.Clave) CONFIG[r.Clave.trim()] = (r.Valor || '').trim();
       });
-    }
-
-    function applyConfigImages() {
-      const logoUrl = driveToDirectUrl(CONFIG.logo_url);
-      const img = document.getElementById('appLogoImg');
-      const fallback = document.getElementById('appLogoFallback');
-      if (logoUrl) {
-        img.src = logoUrl;
-        img.classList.remove('hidden');
-        fallback.classList.add('hidden');
-      } else {
-        img.classList.add('hidden');
-        fallback.classList.remove('hidden');
-      }
-      document.getElementById('payBankName').textContent = CONFIG.banco_nombre || 'Configurar en Sheet';
-      document.getElementById('payClabe').textContent = CONFIG.banco_clabe || 'Configurar en Sheet';
     }
 
     function parseCSV(text) {
@@ -563,24 +567,39 @@
 
       const statusBadge = document.getElementById('headerStatusBadge');
       const planBadge = document.getElementById('studentPlanBadge');
+      const liveClassBanner = document.getElementById('liveClassBanner');
+      const btnSubSpeaking = document.getElementById('btnSubSpeaking');
+      const meetIconEmoji = document.getElementById('meetIconEmoji');
+      const meetBannerDesc = document.getElementById('meetBannerDesc');
+      const meetActionBtn = document.getElementById('meetActionBtn');
       if (active) {
         statusBadge.textContent = '✓ ACTIVO';
         statusBadge.className = 'px-3 py-1.5 rounded-full text-xs font-extrabold cursor-pointer bg-emerald-400 text-slate-900';
         planBadge.textContent = '✓ Plan Activo';
         planBadge.className = 'text-xs font-extrabold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700';
         document.getElementById('pendingBanner').classList.add('hidden');
-        document.getElementById('meetIconEmoji').textContent = '🎥';
-        document.getElementById('meetBannerDesc').textContent = `Sala de ${lvl.nombre_nivel} • ${lvl.horario || 'Horario regular'}`;
-        document.getElementById('meetActionBtn').textContent = 'Entrar a mi clase en vivo →';
+        if (liveClassBanner) {
+          liveClassBanner.classList.remove('hidden');
+          liveClassBanner.classList.add('flex');
+        }
+        if (btnSubSpeaking) btnSubSpeaking.textContent = 'Sesión en vivo →';
+        if (meetIconEmoji) meetIconEmoji.textContent = '🎥';
+        if (meetBannerDesc) meetBannerDesc.textContent = `Sala de ${lvl.nombre_nivel} • ${lvl.horario || 'Horario regular'}`;
+        if (meetActionBtn) meetActionBtn.textContent = 'Entrar a mi clase en vivo →';
       } else {
         statusBadge.textContent = '🔒 Activar cuenta';
         statusBadge.className = 'px-3 py-1.5 rounded-full text-xs font-extrabold cursor-pointer bg-amber-400 text-slate-900';
         planBadge.textContent = currentUser.isGuest ? 'Modo Invitado' : `Estatus: ${currentUser.estatus_pago}`;
         planBadge.className = 'text-xs font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800';
         document.getElementById('pendingBanner').classList.remove('hidden');
-        document.getElementById('meetIconEmoji').textContent = '🔒';
-        document.getElementById('meetBannerDesc').textContent = 'Disponible solo para alumnos activos.';
-        document.getElementById('meetActionBtn').textContent = '🔒 Desbloquear clase en vivo';
+        if (liveClassBanner) {
+          liveClassBanner.classList.add('hidden');
+          liveClassBanner.classList.remove('flex');
+        }
+        if (btnSubSpeaking) btnSubSpeaking.textContent = 'Acceso independiente →';
+        if (meetIconEmoji) meetIconEmoji.textContent = '🔒';
+        if (meetBannerDesc) meetBannerDesc.textContent = 'Disponible solo para alumnos activos.';
+        if (meetActionBtn) meetActionBtn.textContent = '🔒 Desbloquear clase en vivo';
       }
 
       document.querySelectorAll('#quickResourcesBar .res-lock-icon').forEach(el => {
@@ -607,47 +626,112 @@
       renderAll();
     }
 
+    function setButtonImage(imgId, emojiId, rawUrl) {
+      const img = document.getElementById(imgId);
+      const emoji = document.getElementById(emojiId);
+      if (!img || !emoji) return;
+      const url = driveToDirectUrl(rawUrl);
+      if (url) {
+        img.src = url;
+        img.classList.remove('hidden');
+        emoji.classList.add('hidden');
+      } else {
+        img.classList.add('hidden');
+        emoji.classList.remove('hidden');
+      }
+    }
+
+    function applyConfigImages() {
+      const logoUrl = driveToDirectUrl(CONFIG.logo_url);
+      const img = document.getElementById('appLogoImg');
+      const fallback = document.getElementById('appLogoFallback');
+      const logoContainer = document.getElementById('logoContainer');
+      if (logoUrl) {
+        img.src = logoUrl;
+        img.classList.remove('hidden');
+        fallback.classList.add('hidden');
+        if (logoContainer) {
+          logoContainer.classList.remove('px-5', 'py-2');
+          logoContainer.classList.add('p-0');
+        }
+      } else {
+        img.classList.add('hidden');
+        fallback.classList.remove('hidden');
+        if (logoContainer) {
+          logoContainer.classList.add('px-5', 'py-2');
+          logoContainer.classList.remove('p-0');
+        }
+      }
+      setButtonImage('btnImgInicio', 'btnEmojiInicio', CONFIG.img_inicio);
+      setButtonImage('btnImgRuta', 'btnEmojiRuta', CONFIG.img_ruta);
+      setButtonImage('btnImgArcade', 'btnEmojiArcade', CONFIG.img_arcade);
+      setButtonImage('btnImgTienda', 'btnEmojiTienda', CONFIG.img_tienda);
+      setButtonImage('btnImgSpeaking', 'btnEmojiSpeaking', CONFIG.img_speaking);
+
+      document.getElementById('payBankName').textContent = CONFIG.banco_nombre || 'Configurar en Sheet';
+      document.getElementById('payClabe').textContent = CONFIG.banco_clabe || 'Configurar en Sheet';
+    }
+
+    function openSpeakingHubRepo() {
+      const url = (CONFIG.link_speaking_hub || '').trim();
+      if (url && url.startsWith('http')) {
+        window.open(url, '_blank', 'noopener,noreferrer');
+      } else {
+        showToast('Agrega la clave link_speaking_hub en la pestaña Config de tu Sheet.');
+      }
+    }
+
+    function openSpeakingHubSmart() {
+      if (isActiveMember()) {
+        // Alumnos de Missions activos entran directo a su sesión en vivo sin doble registro
+        handleLevelResource('link_meet', 'Speaking Hub (Sesión en vivo)');
+      } else {
+        // Invitados van al repositorio independiente de Speaking Hub
+        openSpeakingHubRepo();
+      }
+    }
+
     function renderExercises() {
       const grid = document.getElementById('exercisesGrid');
+      if (!grid) return;
       const items = (DB.Ejercicios || []).filter(e => e.id_nivel === selectedLevel);
       if (!items.length) {
         grid.innerHTML = `<p class="text-slate-500 text-sm">Aún no hay ejercicios cargados para ${selectedLevel}.</p>`;
         return;
       }
       grid.innerHTML = items.map(e => {
-        const locked = (e.es_exclusivo || '').toUpperCase() === 'SI' && !isActiveMember();
-        const done = completedExercises.has(e.id);
+        const isExcl = (e.es_exclusivo || '').toUpperCase() === 'SI';
+        const locked = isExcl && !isActiveMember();
+        const done = completedExercises.has(String(e.id));
+        const opts = [e.opcion_a, e.opcion_b, e.opcion_c].filter(Boolean);
         return `
-          <div class="border border-slate-200 rounded-2xl p-4 space-y-3 ${locked ? 'bg-slate-50 opacity-85' : 'bg-white'}">
-            <div class="flex items-center justify-between gap-2">
-              <span class="font-display font-bold text-slate-900">${e.titulo}</span>
-              <span class="text-xs font-bold px-2.5 py-1 rounded-full ${locked ? 'bg-amber-100 text-amber-800' : 'bg-blue-50 text-brandBlue'}">${locked ? '🔒 Exclusivo' : `⭐ +${e.estrellas}`}</span>
+          <div class="border border-slate-200 rounded-2xl p-4 bg-slate-50 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded-full bg-blue-100 text-brandBlue">${e.titulo || 'Ejercicio'}</span>
+                <span class="text-xs font-extrabold text-amber-600">+⭐ ${e.estrellas || 10}</span>
+              </div>
+              <p class="font-bold text-slate-900 text-sm mt-1">${e.pregunta}</p>
             </div>
-            <p class="text-sm text-slate-700">${e.pregunta}</p>
             ${locked
-              ? `<button onclick="openModal('paymentModal')" class="w-full py-2 rounded-xl bg-slate-900 text-white text-xs font-bold cursor-pointer">Activar cuenta para desbloquear</button>`
-              : `<div class="grid grid-cols-1 gap-2">
-                  ${[e.opcion_a, e.opcion_b, e.opcion_c].filter(Boolean).map(op =>
-                    `<button onclick="checkAnswer('${e.id}', '${op.replace(/'/g, "\\'")}', '${(e.respuesta_correcta || '').replace(/'/g, "\\'")}', ${parseInt(e.estrellas || 10, 10)})" class="text-left text-xs font-semibold px-3 py-2 rounded-xl border border-slate-200 hover:bg-blue-50 cursor-pointer ${done && op === e.respuesta_correcta ? 'bg-emerald-50 border-emerald-400 text-emerald-800' : ''}">${op}</button>`
-                  ).join('')}
-                </div>`
+              ? `<button onclick="openModal('paymentModal')" class="w-full py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold cursor-pointer">🔒 Exclusivo alumnos activos</button>`
+              : done
+                ? `<div class="w-full py-2 rounded-xl bg-emerald-100 text-emerald-700 text-xs font-bold text-center">✓ Completado</div>`
+                : `<div class="grid grid-cols-1 gap-2">${opts.map(opt => `<button onclick="answerExercise('${String(e.id).replace(/'/g, "\\'")}', '${String(opt).replace(/'/g, "\\'")}', '${String(e.respuesta_correcta || '').replace(/'/g, "\\'")}', ${parseInt(e.estrellas || 10, 10)})" class="w-full text-left px-3 py-2 rounded-xl bg-white hover:bg-blue-50 border border-slate-200 text-xs font-semibold text-slate-800 cursor-pointer transition-colors">${opt}</button>`).join('')}</div>`
             }
           </div>`;
       }).join('');
     }
 
-    function checkAnswer(id, chosen, correct, coins) {
-      if (chosen.trim().toLowerCase() === correct.trim().toLowerCase()) {
-        if (!completedExercises.has(id)) {
-          completedExercises.add(id);
-          currentUser.estrellas += coins;
-          showToast(`¡Correcto! +${coins} estrellas ⭐`);
-          renderAll();
-        } else {
-          showToast('¡Correcto! Ya habías ganado estas estrellas.');
-        }
+    function answerExercise(id, selected, correct, reward) {
+      if (completedExercises.has(String(id))) return;
+      if (selected.trim().toLowerCase() === correct.trim().toLowerCase()) {
+        completedExercises.add(String(id));
+        if (currentUser) currentUser.estrellas += reward;
+        renderAll();
+        showToast(`¡Correcto! Ganaste +${reward} estrellas ⭐`);
       } else {
-        showToast('Casi... ¡intenta de nuevo!');
+        showToast('Respuesta incorrecta. ¡Inténtalo de nuevo!');
       }
     }
 
